@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      padding: 0.5rem;
+      width: 80%;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      background-color: #4b6cb7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .weather-icon {
+      width: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Check Weather</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="city" placeholder="Enter city" required>
+      <br>
+      <button type="submit">Get Weather</button>
+    </form>
+
+    {% if weather_data %}
+      <h3>{{ weather_data.city }}</h3>
+      <img class="weather-icon" src="http://openweathermap.org/img/wn/{{ weather_data.icon }}@2x.png" alt="Weather icon">
+      <p>{{ weather_data.temperature }}°C</p>
+      <p>{{ weather_data.description }}</p>
+    {% elif error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>
