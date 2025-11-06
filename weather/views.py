@@ -9,7 +9,7 @@ def weather_view(request):
     error=None
     if request.method=="POST":
         city=request.POST.get('city')
-        api_key="8e3a43f2e7b93b4111a7d598820b2107"
+        api_key=""
         url=f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
         response=requests.get(url)
         if response.status_code==200:
